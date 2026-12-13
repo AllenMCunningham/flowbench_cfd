@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowbench-cfd"
+version = "0.1.0"
+description = "Steady flow-bench CFD for ducts and manifolds: STL in, pressure loss out (OpenFOAM simpleFoam, k-omega SST)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy", "scipy", "trimesh", "shapely>=2", "networkx", "rtree", "mapbox_earcut",
+    "scikit-image", "manifold3d", "vtk>=9.3", "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+flowbench = "flowbench_cfd.cli:main"
+
+[tool.setuptools]
+packages = ["flowbench_cfd"]
+
+[tool.setuptools.package-data]
+flowbench_cfd = ["templates/*", "templates/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = ["foam: needs OpenFOAM; skipped unless pytest is given --run-foam"]
+filterwarnings = ["ignore:Setting the shape on a NumPy array has been deprecated:DeprecationWarning:skimage"]

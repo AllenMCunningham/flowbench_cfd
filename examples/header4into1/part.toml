@@ -1,0 +1,36 @@
+# Four runners into one collector, sharp junctions like a welded header. Run each cylinder on its own
+# (mode = "each_inlet", like a flow bench) to see which runner path loses the most.
+name = "4-into-1 header (synthetic)"
+stl = "header4into1.stl"
+units = "mm"
+kind = "exhaust"
+
+[[ports]]
+name = "cyl1"
+role = "inlet"
+near = [-75, 0, 0]
+
+[[ports]]
+name = "cyl2"
+role = "inlet"
+near = [-25, 0, 0]
+
+[[ports]]
+name = "cyl3"
+role = "inlet"
+near = [25, 0, 0]
+
+[[ports]]
+name = "cyl4"
+role = "inlet"
+near = [75, 0, 0]
+
+[[ports]]
+name = "collector"
+role = "outlet"
+near = [0, 0, 320]
+
+[flow]
+unit = "cfm"
+values = [100]
+mode = "each_inlet"

@@ -1,0 +1,12 @@
+# Builds the image and runs an end-to-end OpenFOAM smoke test inside it. Manual (a few minutes, ~2 GB image).
+name: docker
+on:
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t flowbench-cfd .
+      - run: docker run --rm --shm-size=1g -v "$PWD":/work --user "$(id -u):$(id -g)" flowbench-cfd doctor --smoke
+      - run: docker run --rm --shm-size=1g -v "$PWD":/work --user "$(id -u):$(id -g)" flowbench-cfd pytest -q --run-foam

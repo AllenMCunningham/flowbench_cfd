@@ -1,0 +1,12 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+
+transportModel  Newtonian;
+
+// Air at 20 C, flow-bench conditions. Incompressible; rho = @@RHO@@ kg/m^3 used only in post-processing.
+nu              @@NU@@;

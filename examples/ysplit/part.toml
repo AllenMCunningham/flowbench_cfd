@@ -1,0 +1,29 @@
+# A Y-split given as the FLUID volume (the air inside), not the part's walls. One inlet, two outlets:
+# with every port open the results show how the flow splits between the branches.
+name = "Y-split, 50 mm into 2 x 36 mm (fluid volume)"
+stl = "ysplit_fluid.stl"
+units = "mm"
+kind = "intake"
+
+[geometry]
+input = "fluid"
+
+[[ports]]
+name = "inlet"
+role = "inlet"
+near = [0, 0, 0]
+
+[[ports]]
+name = "left"
+role = "outlet"
+near = [-80, 0, 238.6]
+
+[[ports]]
+name = "right"
+role = "outlet"
+near = [80, 0, 238.6]
+
+[flow]
+unit = "cfm"
+values = [80]
+mode = "all"

@@ -1,0 +1,21 @@
+# Smooth 90 degree elbow: 50 mm bore, R/D = 1.5. A sanity check with a known answer: a smooth R/D = 1.5
+# bend has an installed loss coefficient K of about 0.2-0.3 at these Reynolds numbers (Idelchik / Miller).
+name = "90 degree elbow, 50 mm, R/D 1.5"
+stl = "elbow90.stl"
+units = "mm"
+kind = "duct"
+
+[[ports]]
+name = "inlet"
+role = "inlet"
+near = [0, 0, -60]
+
+[[ports]]
+name = "outlet"
+role = "outlet"
+near = [135, 0, 75]
+
+[flow]
+unit = "cfm"
+values = [60, 100]
+mode = "all"
